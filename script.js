@@ -82,6 +82,31 @@ if (orchestrateCard) {
   orchestrateCard.querySelector('.project-content')?.insertBefore(results, orchestrateCard.querySelector('.project-arrow'));
 }
 
+const credentialList = $('.credential-list');
+if (credentialList) {
+  const archive = document.createElement('div');
+  archive.className = 'certificate-archive';
+  const certificates = [
+    ['May 2026', '#904', 'hackerrank-orchestrate-may26.png'],
+    ['June 2026', '#942', 'hackerrank-orchestrate-june26.gif'],
+    ['August 2026', '#1056', 'hackerrank-orchestrate-august26.gif'],
+    ['September 2026', '#1967', 'hackerrank-orchestrate-september26.gif'],
+    ['October 2026', '#1774', 'hackerrank-orchestrate-october26 (1).gif']
+  ];
+  archive.innerHTML = '<div class="certificate-archive-heading"><h3>HackerRank Orchestrate archive</h3><span>Participation certificates · 05 editions shown</span></div><div class="certificate-archive-grid"></div><p class="certificate-archive-note">December 2026 result: #1395. The certificate asset has not been added to the repository yet.</p>';
+  const grid = $('.certificate-archive-grid', archive);
+  certificates.forEach(([edition, rank, file]) => {
+    const card = document.createElement('a');
+    card.className = 'archive-card';
+    card.href = file;
+    card.target = '_blank';
+    card.rel = 'noopener noreferrer';
+    card.innerHTML = `<img src="${file}" alt="HackerRank Orchestrate ${edition} certificate" loading="lazy"><span>HackerRank Orchestrate</span><strong>${edition}</strong><em>Final rank ${rank} ↗</em>`;
+    grid.append(card);
+  });
+  credentialList.after(archive);
+}
+
 const themeToggle = document.createElement('button');
 themeToggle.className = 'theme-toggle';
 themeToggle.type = 'button';
