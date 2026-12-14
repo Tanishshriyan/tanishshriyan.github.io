@@ -71,6 +71,17 @@ if (hackathonStat) {
   hackathonStat.previousElementSibling.textContent = '05';
 }
 
+const orchestrateCard = [...document.querySelectorAll('.project-card')].find(card => card.querySelector('h3')?.textContent.includes('Orchestrate'));
+if (orchestrateCard) {
+  const results = document.createElement('div');
+  results.className = 'orchestrate-results';
+  results.innerHTML = '<div class="orchestrate-results-header"><span>Edition</span><span>Rank</span><span>Percentile</span></div>' + [
+    ['Dec 2026', '#1395', '—'], ['Oct 2026', '#1774', 'Top 44%'], ['Sep 2026', '#1967', 'Top 65%'],
+    ['Aug 2026', '#1056', 'Top 54%'], ['Jun 2026', '#942', 'Top 54%'], ['May 2026', '#904', 'Top 68%']
+  ].map(([edition, rank, percentile]) => `<div class="orchestrate-result"><span>${edition}</span><strong>${rank}</strong><span>${percentile}</span></div>`).join('');
+  orchestrateCard.querySelector('.project-content')?.insertBefore(results, orchestrateCard.querySelector('.project-arrow'));
+}
+
 const themeToggle = document.createElement('button');
 themeToggle.className = 'theme-toggle';
 themeToggle.type = 'button';
