@@ -62,33 +62,6 @@ copyEmail?.addEventListener('click', async () => {
   }
 });
 
-const heroProfile = $('.hero-profile');
-if (heroProfile) {
-  heroProfile.innerHTML = `<div class="hero-workflow" aria-label="RansomGuard engineering workflow overview">
-    <p class="workflow-kicker">Engineering workflow · RansomGuard</p>
-    <div class="workflow-flow">
-      <div class="workflow-step"><strong>Observe</strong><span>Filesystem activity<br>Process behaviour</span><small>System signals</small></div>
-      <div class="workflow-step"><strong>Analyse</strong><span>Temporal fingerprinting<br>Feature extraction</span><small>Behavioural analysis</small></div>
-      <div class="workflow-step"><strong>Detect</strong><span>ML-based risk scoring<br>Suspicious activity alert</span><small>Decision signal</small></div>
-      <div class="workflow-step"><strong>Respond</strong><span>Process-level<br>containment</span><small>Operator action</small></div>
-    </div>
-    <p class="workflow-caption">Architecture overview · not an application screenshot</p>
-  </div><div class="profile-note"><span>Currently</span><strong>B.Tech in Computer Science Engineering</strong><small>NMAM Institute of Technology · 2026–2029</small></div>`;
-}
-
-const hero = $('.hero');
-if (hero) {
-  const achievement = document.createElement('section');
-  achievement.className = 'achievement-section section-line';
-  achievement.id = 'achievement';
-  achievement.setAttribute('aria-labelledby', 'achievement-title');
-  achievement.innerHTML = `<div class="container achievement-grid">
-    <article class="achievement-card"><div><span class="achievement-label">HackerRank Orchestrate · Personal best</span><h2 id="achievement-title">Highest recorded placement · May 2026</h2><strong>Top 68<span>%</span></strong><p>AI-agent development and competitive problem solving. The percentage is the documented best placement across the recorded editions; it is not a live leaderboard claim.</p></div><footer><span>Rank #904</span><span>May 2026 edition</span></footer></article>
-    <div class="achievement-history"><h3>Recorded edition history</h3><div class="achievement-row best"><span>May 2026</span><span>#904</span><span>Top 68% · personal best</span></div><div class="achievement-row"><span>June 2026</span><span>#942</span><span>Top 54%</span></div><div class="achievement-row"><span>August 2026</span><span>#1056</span><span>Top 54%</span></div><div class="achievement-row"><span>September 2026</span><span>#1967</span><span>Top 65%</span></div><div class="achievement-row"><span>October 2026</span><span>#1774</span><span>Top 44%</span></div><div class="achievement-row"><span>December 2026</span><span>#1395</span><span>Result recorded · no certificate asset</span></div><p class="achievement-note">Five certificate assets are available in the archive below; December has a documented result but no uploaded certificate.</p></div>
-  </div>`;
-  hero.after(achievement);
-}
-
 const ransomProject = $('.project-featured .project-main');
 if (ransomProject) {
   const caseStudy = document.createElement('details');
@@ -114,11 +87,9 @@ if (phishingProject) {
 }
 
 const orchestrateProject = [...$$('.project')].find(project => project.querySelector('h3')?.textContent.includes('Orchestrate'));
-if (orchestrateProject) {
-  const description = orchestrateProject.querySelector('.project-description');
-  if (description) description.textContent = 'Six recorded Orchestrate results across May, June, August, September, October, and December 2026; five editions have certificate assets in this repository.';
-  const editionCount = orchestrateProject.querySelector('.orchestrate-mini strong');
-  if (editionCount) editionCount.textContent = '06';
-  const editionLabel = orchestrateProject.querySelector('.orchestrate-mini span');
-  if (editionLabel) editionLabel.textContent = 'results';
-}
+orchestrateProject?.remove();
+$$('.archive-grid small').forEach(item => { item.textContent = 'Participation certificate'; });
+const archiveHeading = $('.archive-heading h3');
+if (archiveHeading) archiveHeading.textContent = 'Competition certificate archive';
+const archiveNote = $('.archive-note');
+if (archiveNote) archiveNote.textContent = 'Five genuine certificate assets are available here.';
