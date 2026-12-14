@@ -52,7 +52,9 @@ sections.forEach(section => sectionObserver?.observe(section));
 
 const copyEmail = $('#copyEmail');
 const certificationIntro = $('#certifications .section-intro');
-if (certificationIntro) certificationIntro.textContent = 'Selected certifications and participation certificates.';
+if (certificationIntro) certificationIntro.remove();
+const certificationTitle = $('#certifications-title');
+if (certificationTitle) certificationTitle.textContent = 'Certificates';
 copyEmail?.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText($('#emailAddress').textContent.trim());
