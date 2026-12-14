@@ -1,6 +1,17 @@
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
 
+$$('.archive-grid a').forEach(card => {
+  const image = $('img', card);
+  if (!image) return;
+  const file = image.getAttribute('src');
+  if (file && !file.startsWith('certificates/')) {
+    const asset = `certificates/${file}`;
+    image.src = asset;
+    card.href = asset;
+  }
+});
+
 const menuToggle = $('#menuToggle');
 const siteNav = $('#siteNav');
 menuToggle?.addEventListener('click', () => {
