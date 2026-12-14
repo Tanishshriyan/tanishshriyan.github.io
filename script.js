@@ -37,9 +37,11 @@ const pages = $$('.certificate-page');
 const nextCert = $('#nextCert');
 const prevCert = $('#prevCert');
 const bookCount = $('#bookCount');
+const bookCover = $('.book-cover');
 let currentPage = 0;
 function updateBook() {
-  pages.forEach((page, index) => page.classList.toggle('flipped', index < currentPage));
+  bookCover.classList.toggle('open', currentPage > 0);
+  pages.forEach((page, index) => page.classList.toggle('flipped', index < Math.max(currentPage - 1, 0)));
   bookCount.textContent = String(Math.min(currentPage + 1, pages.length)).padStart(2, '0');
   prevCert.disabled = currentPage === 0;
   nextCert.disabled = currentPage === pages.length;
