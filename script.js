@@ -57,6 +57,13 @@ window.addEventListener('pointermove', event => {
 
 // Keep the timeline focused on education and current direction.
 $$('.timeline-item').slice(1, 3).forEach(item => item.remove());
+const degreeEntry = $('.timeline-item.current > div');
+if (degreeEntry) {
+  const detail = document.createElement('p');
+  detail.className = 'degree-detail';
+  detail.textContent = 'Current focus: cybersecurity · machine learning · AI agents · web development';
+  degreeEntry.append(detail);
+}
 
 const themeToggle = document.createElement('button');
 themeToggle.className = 'theme-toggle';
