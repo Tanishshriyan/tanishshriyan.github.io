@@ -54,3 +54,26 @@ const glow = $('.cursor-glow');
 window.addEventListener('pointermove', event => {
   if (window.matchMedia('(pointer:fine)').matches) glow.style.transform = `translate(${event.clientX}px, ${event.clientY}px)`;
 });
+
+// Keep the timeline focused on education and current direction.
+$$('.timeline-item').slice(1, 3).forEach(item => item.remove());
+
+const themeToggle = document.createElement('button');
+themeToggle.className = 'theme-toggle';
+themeToggle.type = 'button';
+themeToggle.setAttribute('aria-label', 'Switch to light mode');
+$('.header-actions')?.insertBefore(themeToggle, $('.header-button'));
+const savedTheme = localStorage.getItem('tanish-theme');
+if (savedTheme === 'light') document.body.dataset.theme = 'light';
+function updateThemeToggle() {
+  const light = document.body.dataset.theme === 'light';
+  themeToggle.textContent = light ? '☾' : '☼';
+  themeToggle.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+}
+themeToggle.addEventListener('click', () => {
+  const light = document.body.dataset.theme === 'light';
+  document.body.dataset.theme = light ? 'dark' : 'light';
+  localStorage.setItem('tanish-theme', light ? 'dark' : 'light');
+  updateThemeToggle();
+});
+updateThemeToggle();
