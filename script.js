@@ -65,6 +65,12 @@ if (degreeEntry) {
   degreeEntry.append(detail);
 }
 
+const hackathonStat = [...document.querySelectorAll('.hero-stats span')].find(item => item.textContent.includes('AI hackathon'));
+if (hackathonStat) {
+  hackathonStat.textContent = 'hackathons attended';
+  hackathonStat.previousElementSibling.textContent = '05';
+}
+
 const themeToggle = document.createElement('button');
 themeToggle.className = 'theme-toggle';
 themeToggle.type = 'button';
